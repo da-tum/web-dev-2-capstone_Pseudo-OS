@@ -15,7 +15,7 @@ Pseudo-OS bridges the gap between traditional web applications and desktop envir
 
 ### 🔗 Live Demonstration
 - **Repository:** [https://github.com/Inkesk-Dozing/Pseudo-OS](https://github.com/Inkesk-Dozing/Pseudo-OS)
-- **Deployment Link:** [https://pseudo-os.vercel.app/](https://pseudo-os.vercel.app/)
+- **Deployment Link:** [https://web-dev-2-capstone-pseudo-os.vercel.app/](https://web-dev-2-capstone-pseudo-os.vercel.app/)
 
 ## 🚀 Core Features & Application Suite
 
