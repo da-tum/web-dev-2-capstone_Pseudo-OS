@@ -131,6 +131,7 @@ body {
   padding-bottom: 12px;
   position: absolute;
   bottom: 0;
+  z-index: 100;
 }
 
 .dock {
@@ -271,4 +272,80 @@ input, textarea {
   background: rgba(255,255,255,0.05);
   color: var(--text-primary);
   margin-bottom: 12px;
+}
+
+/* Responsiveness Media Queries */
+@media (max-width: 768px) {
+  .window {
+    min-width: 90vw !important;
+    width: 95vw !important;
+    height: calc(100vh - 110px) !important;
+    left: 2.5vw !important;
+    top: 40px !important;
+    position: fixed !important;
+    border-radius: 16px;
+  }
+
+  .control-btn {
+    width: 18px;
+    height: 18px;
+  }
+
+  .dock-container {
+    padding-bottom: 12px;
+    height: 65px;
+  }
+
+  .dock {
+    gap: 12px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    max-width: 95vw;
+    overflow-x: auto;
+    justify-content: flex-start;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .dock::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dock-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .top-bar {
+    padding: 0 12px;
+    font-size: 11px;
+    height: 34px;
+  }
+
+  .window-content {
+    padding: 16px;
+  }
+
+  /* Hide tooltips on touch devices */
+  .tooltip {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .top-bar .flex-row span:nth-child(2) {
+    display: none; /* Hide 'Activities' on small screens */
+  }
+
+  .window {
+    width: 100vw !important;
+    left: 0 !important;
+    border-radius: 0;
+    height: calc(100vh - 100px) !important;
+  }
+
+  .dock {
+    gap: 10px;
+  }
 }

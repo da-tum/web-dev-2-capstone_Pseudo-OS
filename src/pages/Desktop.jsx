@@ -29,30 +29,38 @@ const Desktop = () => {
   }
 
   return (
-    <div style={{ height: '100%', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ textAlign: 'center', marginBottom: '60px', userSelect: 'none' }}>
-        <h1 style={{ fontSize: '110px', fontWeight: '800', margin: '0', opacity: 0.9, lineHeight: 1 }}>
+    <div style={{ height: '100%', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+      <div style={{ textAlign: 'center', marginBottom: 'clamp(20px, 8vh, 60px)', userSelect: 'none', width: '100%' }}>
+        <h1 style={{ fontSize: 'clamp(3.5rem, 18vw, 7rem)', fontWeight: '800', margin: '0', opacity: 0.9, lineHeight: 1 }}>
           {formatTime(time)}
         </h1>
-        <p style={{ fontSize: '22px', opacity: 0.5, fontWeight: '500', textTransform: 'uppercase', letterSpacing: '4px', marginTop: '10px' }}>
+        <p style={{ fontSize: 'clamp(0.9rem, 4vw, 1.4rem)', opacity: 0.5, fontWeight: '500', textTransform: 'uppercase', letterSpacing: 'clamp(2px, 1vw, 4px)', marginTop: '10px' }}>
           Welcome back, {userName}
         </p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '30px' }}>
+      <div style={{ 
+        display: 'grid', 
+        gridTemplateColumns: 'repeat(auto-fit, minmax(clamp(80px, 20vw, 100px), 1fr))', 
+        gap: 'clamp(15px, 4vw, 30px)', 
+        width: '100%', 
+        maxWidth: '800px',
+        justifyContent: 'center',
+        paddingBottom: '80px' 
+      }}>
         {apps.map(function(app) {
           return (
             <Link
               key={app.id}
               to={'/app/' + app.id}
-              style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', transition: 'transform 0.2s' }}
+              style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', transition: 'transform 0.2s' }}
               onMouseOver={function(e) { e.currentTarget.style.transform = 'scale(1.12)'; }}
               onMouseOut={function(e) { e.currentTarget.style.transform = 'scale(1)'; }}
             >
-              <div style={{ backgroundColor: app.color, width: '72px', height: '72px', borderRadius: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.25)' }}>
-                {app.icon}
+              <div style={{ backgroundColor: app.color, width: 'clamp(56px, 15vw, 72px)', height: 'clamp(56px, 15vw, 72px)', borderRadius: 'clamp(16px, 4vw, 22px)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.25)' }}>
+                {React.cloneElement(app.icon, { size: window.innerWidth < 768 ? 24 : 32 })}
               </div>
-              <span style={{ fontSize: '13px', fontWeight: '500', opacity: 0.7 }}>{app.name}</span>
+              <span style={{ fontSize: 'clamp(11px, 3vw, 13px)', fontWeight: '500', opacity: 0.7 }}>{app.name}</span>
             </Link>
           );
         })}
