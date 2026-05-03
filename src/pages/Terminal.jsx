@@ -16,7 +16,11 @@ const Terminal = () => {
   const bottomRef = useRef(null);
   const { ls, mkdir, writeFile, readFile, rm, resolvePath, isDir, getNode } = useFileSystem();
 
-  useEffect(function() {
+  useEffect(function () {
+    console.warn('useEffect is running')
+    console.log(localStorage.getItem('webos-username'))
+    console.log(bottomRef.current)
+    console.log(history)
     if (bottomRef.current) {
       bottomRef.current.scrollIntoView({ behavior: 'smooth' });
     }
@@ -24,7 +28,7 @@ const Terminal = () => {
 
   function print(lines) {
     var arr = Array.isArray(lines) ? lines : [lines];
-    setHistory(function(prev) { return prev.concat(arr); });
+    setHistory(function (prev) { return prev.concat(arr); });
   }
 
   var promptStr = cwd + ' $';
@@ -32,7 +36,7 @@ const Terminal = () => {
   function handleKeyDown(e) {
     if (e.key === 'Enter') {
       var raw = input.trim();
-      setCmdHistory(function(prev) { return [raw].concat(prev); });
+      setCmdHistory(function (prev) { return [raw].concat(prev); });
       setHistoryIndex(-1);
       runCommand(raw);
       setInput('');
@@ -87,7 +91,7 @@ const Terminal = () => {
       } else if (lsResult.result.length === 0) {
         print('(empty folder)');
       } else {
-        var entries = lsResult.result.map(function(name) {
+        var entries = lsResult.result.map(function (name) {
           var childPath = cwd === '/' ? '/' + name : cwd + '/' + name;
           var node = getNode(childPath);
           if (node && node.type === 'folder') return name + '/';
@@ -151,10 +155,10 @@ const Terminal = () => {
   }
 
   return (
-    <OSWindow title="Terminal" width="680px" height="430px">
+    <OSWindow title="Terminal" width="clamp(320px, 95vw, 680px)" height="clamp(350px, 80vh, 430px)">
       <div style={{ background: '#1a1a2e', height: '100%', display: 'flex', flexDirection: 'column', borderRadius: '0 0 8px 8px', overflow: 'hidden' }}>
         <div style={{ flex: 1, overflowY: 'auto', padding: '14px 16px', fontFamily: "'Consolas', 'Courier New', monospace", fontSize: '13px', color: '#e2e8f0', lineHeight: '1.8' }}>
-          {history.map(function(line, i) {
+          {history.map(function (line, i) {
             return <div key={i} style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>{line}</div>;
           })}
           <div ref={bottomRef} />
@@ -166,7 +170,7 @@ const Terminal = () => {
             autoFocus
             type="text"
             value={input}
-            onChange={function(e) { setInput(e.target.value); }}
+            onChange={function (e) { setInput(e.target.value); }}
             onKeyDown={handleKeyDown}
             style={{ flex: 1, background: 'transparent', border: 'none', outline: 'none', color: '#f8fafc', fontFamily: 'inherit', fontSize: 'inherit' }}
             spellCheck={false}

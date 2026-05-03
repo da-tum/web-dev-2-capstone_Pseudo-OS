@@ -41,6 +41,7 @@ const Weather = () => {
   }
 
   useEffect(function () {
+    console.log('useEffect is running')
     fetchWeather();
   }, []);
 
@@ -51,7 +52,7 @@ const Weather = () => {
   }
 
   return (
-    <OSWindow title="Weather" width="400px" height="450px">
+    <OSWindow title="Weather" width="clamp(300px, 90vw, 400px)" height="clamp(400px, 80vh, 450px)">
       <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '20px' }}>
         {loading && (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '15px' }}>

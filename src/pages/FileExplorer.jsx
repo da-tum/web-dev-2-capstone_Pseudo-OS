@@ -47,7 +47,7 @@ const FileExplorer = () => {
 
   function goUp() {
     if (cwd === '/') return;
-    var parts = cwd.split('/').filter(function(p) { return p !== ''; });
+    var parts = cwd.split('/').filter(function (p) { return p !== ''; });
     parts.pop();
     var parentPath = parts.length === 0 ? '/' : '/' + parts.join('/');
     navigate(parentPath);
@@ -87,21 +87,21 @@ const FileExplorer = () => {
 
   function handleSaveFile() {
     if (!openFile) return;
-    var parts = openFile.path.split('/').filter(function(p) { return p !== ''; });
+    var parts = openFile.path.split('/').filter(function (p) { return p !== ''; });
     var fileName = parts.pop();
     var parentDir = parts.length === 0 ? '/' : '/' + parts.join('/');
     writeFile(parentDir, fileName, editContent);
   }
 
-  var breadcrumbs = cwd.split('/').filter(function(p) { return p !== ''; });
+  var breadcrumbs = cwd.split('/').filter(function (p) { return p !== ''; });
 
   if (openFile) {
     return (
-      <OSWindow title={'Editing: ' + openFile.name} width="640px" height="420px">
+      <OSWindow title={'Editing: ' + openFile.name} width="clamp(300px, 95vw, 640px)" height="clamp(350px, 80vh, 420px)">
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: '12px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <button
-              onClick={function() { setOpenFile(null); }}
+              onClick={function () { setOpenFile(null); }}
               style={{ background: 'none', border: 'none', color: 'var(--accent-primary)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px' }}
             >
               <ChevronLeft size={16} /> Back
@@ -112,7 +112,7 @@ const FileExplorer = () => {
           </div>
           <textarea
             value={editContent}
-            onChange={function(e) { setEditContent(e.target.value); }}
+            onChange={function (e) { setEditContent(e.target.value); }}
             style={{ flex: 1, background: 'rgba(0,0,0,0.1)', border: '1px solid var(--glass-border)', borderRadius: '8px', padding: '12px', color: 'var(--text-primary)', fontFamily: "'Consolas', monospace", fontSize: '13px', resize: 'none', outline: 'none', margin: '0' }}
           />
         </div>
@@ -121,7 +121,7 @@ const FileExplorer = () => {
   }
 
   return (
-    <OSWindow title="File Explorer" width="700px" height="460px">
+    <OSWindow title="File Explorer" width="clamp(320px, 95vw, 700px)" height="clamp(400px, 85vh, 460px)">
       <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', paddingBottom: '12px', borderBottom: '1px solid var(--glass-border)', marginBottom: '12px', flexWrap: 'wrap' }}>
@@ -134,28 +134,28 @@ const FileExplorer = () => {
           <button onClick={goUp} disabled={cwd === '/'} style={{ background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer', opacity: cwd === '/' ? 0.3 : 1 }}>
             <ArrowUp size={18} />
           </button>
-          <button onClick={function() { navigate('/'); }} style={{ background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer' }}>
+          <button onClick={function () { navigate('/'); }} style={{ background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer' }}>
             <Home size={18} />
           </button>
 
           <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '4px', fontSize: '13px', overflowX: 'auto' }}>
-            <span onClick={function() { navigate('/'); }} style={{ cursor: 'pointer', color: 'var(--accent-primary)' }}>root</span>
-            {breadcrumbs.map(function(part, i) {
+            <span onClick={function () { navigate('/'); }} style={{ cursor: 'pointer', color: 'var(--accent-primary)' }}>root</span>
+            {breadcrumbs.map(function (part, i) {
               var path = '/' + breadcrumbs.slice(0, i + 1).join('/');
               return (
                 <span key={path} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <ChevronRight size={12} style={{ opacity: 0.4 }} />
-                  <span onClick={function() { navigate(path); }} style={{ cursor: 'pointer', color: 'var(--accent-primary)' }}>{part}</span>
+                  <span onClick={function () { navigate(path); }} style={{ cursor: 'pointer', color: 'var(--accent-primary)' }}>{part}</span>
                 </span>
               );
             })}
           </div>
 
-          <button onClick={function() { setCreating('folder'); setNewName(''); }}
+          <button onClick={function () { setCreating('folder'); setNewName(''); }}
             style={{ background: 'rgba(59,130,246,0.15)', border: '1px solid rgba(59,130,246,0.3)', borderRadius: '6px', color: 'var(--accent-primary)', cursor: 'pointer', padding: '4px 10px', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px' }}>
             <Plus size={14} /> Folder
           </button>
-          <button onClick={function() { setCreating('file'); setNewName(''); }}
+          <button onClick={function () { setCreating('file'); setNewName(''); }}
             style={{ background: 'rgba(234,179,8,0.15)', border: '1px solid rgba(234,179,8,0.3)', borderRadius: '6px', color: '#eab308', cursor: 'pointer', padding: '4px 10px', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px' }}>
             <Plus size={14} /> File
           </button>
@@ -174,8 +174,8 @@ const FileExplorer = () => {
               autoFocus
               type="text"
               value={newName}
-              onChange={function(e) { setNewName(e.target.value); }}
-              onKeyDown={function(e) {
+              onChange={function (e) { setNewName(e.target.value); }}
+              onKeyDown={function (e) {
                 if (e.key === 'Enter') handleCreate();
                 if (e.key === 'Escape') setCreating(null);
               }}
@@ -183,7 +183,7 @@ const FileExplorer = () => {
               style={{ flex: 1, marginBottom: 0, fontSize: '13px' }}
             />
             <button onClick={handleCreate} className="btn-primary" style={{ padding: '6px 12px', fontSize: '12px' }}>Create</button>
-            <button onClick={function() { setCreating(null); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)', fontSize: '12px' }}>Cancel</button>
+            <button onClick={function () { setCreating(null); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)', fontSize: '12px' }}>Cancel</button>
           </div>
         )}
 
@@ -193,7 +193,7 @@ const FileExplorer = () => {
               This folder is empty
             </div>
           )}
-          {items.map(function(name) {
+          {items.map(function (name) {
             var childPath = resolvePath(cwd, name);
             var node = getNode(childPath);
             var isFolder = node && node.type === 'folder';
@@ -202,8 +202,8 @@ const FileExplorer = () => {
             return (
               <div
                 key={name}
-                onClick={function() { setSelected(name); }}
-                onDoubleClick={function() { handleDoubleClick(name); }}
+                onClick={function () { setSelected(name); }}
+                onDoubleClick={function () { handleDoubleClick(name); }}
                 title={'Double-click to ' + (isFolder ? 'open' : 'edit')}
                 style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', padding: '10px 6px', borderRadius: '8px', cursor: 'pointer', background: isSelected ? 'rgba(59,130,246,0.2)' : 'transparent', border: isSelected ? '1px solid rgba(59,130,246,0.4)' : '1px solid transparent', transition: 'background 0.15s', userSelect: 'none' }}
               >

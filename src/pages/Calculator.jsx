@@ -38,7 +38,7 @@ const Calculator = () => {
   var operatorBtns = ['+', '-', '*', '/', '='];
 
   return (
-    <OSWindow title="Calculator" width="320px" height="450px">
+    <OSWindow title="Calculator" width="clamp(300px, 95vw, 640px)" height="clamp(350px, 80vh, 420px)">
       <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
         <div style={{ background: 'rgba(0,0,0,0.1)', padding: '20px', borderRadius: '12px', marginBottom: '20px', textAlign: 'right' }}>
           <div style={{ fontSize: '12px', opacity: 0.5, height: '18px' }}>{formula}</div>

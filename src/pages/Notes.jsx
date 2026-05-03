@@ -56,10 +56,10 @@ const Notes = () => {
   }
 
   return (
-    <OSWindow title="Notes — /Documents" width="720px" height="480px">
-      <div style={{ display: 'flex', height: '100%', gap: '0' }}>
+    <OSWindow title="Notes — /Documents" width="clamp(320px, 95vw, 720px)" height="clamp(400px, 85vh, 480px)">
+      <div style={{ display: 'flex', flexDirection: window.innerWidth < 600 ? 'column' : 'row', height: '100%', gap: '15px' }}>
 
-        <div style={{ width: '200px', flexShrink: 0, borderRight: '1px solid var(--glass-border)', paddingRight: '14px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <div style={{ width: window.innerWidth < 600 ? '100%' : '200px', flexShrink: 0, borderRight: window.innerWidth < 600 ? 'none' : '1px solid var(--glass-border)', borderBottom: window.innerWidth < 600 ? '1px solid var(--glass-border)' : 'none', paddingRight: window.innerWidth < 600 ? '0' : '14px', paddingBottom: window.innerWidth < 600 ? '14px' : '0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <button onClick={function() { setCreating(true); setNewName(''); }} className="btn-primary" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '13px' }}>
             <Plus size={14} /> New File
           </button>
@@ -107,7 +107,7 @@ const Notes = () => {
           </div>
         </div>
 
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', paddingLeft: '16px', gap: '10px' }}>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', paddingLeft: window.innerWidth < 600 ? '0' : '16px', gap: '10px', height: '100%', minHeight: '200px' }}>
           {selectedFile ? (
             <>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

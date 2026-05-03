@@ -7,7 +7,7 @@ const Settings = () => {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <OSWindow title="Settings" width="500px" height="450px">
+    <OSWindow title="Settings" width="clamp(300px, 95vw, 500px)" height="clamp(350px, 80vh, 450px)">
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
 
         <section>
@@ -46,7 +46,7 @@ const Settings = () => {
             type="text"
             placeholder="Change username"
             defaultValue={localStorage.getItem('webos-username') || 'USER'}
-            onChange={function(e) { localStorage.setItem('webos-username', e.target.value); }}
+            onChange={function (e) { localStorage.setItem('webos-username', e.target.value); }}
           />
           <p style={{ fontSize: '11px', opacity: 0.4, marginTop: '4px' }}>Saved to localStorage — refresh to see on desktop.</p>
         </section>

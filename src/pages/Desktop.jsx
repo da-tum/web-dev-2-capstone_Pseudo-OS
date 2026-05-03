@@ -3,16 +3,16 @@ import { Link } from 'react-router-dom';
 import { Calculator, FileText, Cloud, Settings, FolderOpen, Terminal as TerminalIcon } from 'lucide-react';
 
 const Desktop = () => {
-  const [userName] = useState(function() {
+  const [userName] = useState(function () {
     return localStorage.getItem('webos-username') || 'USER';
   });
   const [time, setTime] = useState(new Date());
 
-  useEffect(function() {
-    var timer = setInterval(function() {
+  useEffect(function () {
+    var timer = setInterval(function () {
       setTime(new Date());
     }, 1000);
-    return function() { clearInterval(timer); };
+    return function () { clearInterval(timer); };
   }, []);
 
   const apps = [
@@ -39,26 +39,26 @@ const Desktop = () => {
         </p>
       </div>
 
-      <div style={{ 
-        display: 'grid', 
-        gridTemplateColumns: 'repeat(auto-fit, minmax(clamp(80px, 20vw, 100px), 1fr))', 
-        gap: 'clamp(15px, 4vw, 30px)', 
-        width: '100%', 
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(clamp(80px, 20vw, 100px), 1fr))',
+        gap: 'clamp(15px, 4vw, 30px)',
+        width: '100%',
         maxWidth: '800px',
         justifyContent: 'center',
-        paddingBottom: '80px' 
+        paddingBottom: '80px'
       }}>
-        {apps.map(function(app) {
+        {apps.map(function (app) {
           return (
             <Link
               key={app.id}
               to={'/app/' + app.id}
               style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', transition: 'transform 0.2s' }}
-              onMouseOver={function(e) { e.currentTarget.style.transform = 'scale(1.12)'; }}
-              onMouseOut={function(e) { e.currentTarget.style.transform = 'scale(1)'; }}
+              onMouseOver={function (e) { e.currentTarget.style.transform = 'scale(1.12)'; }}
+              onMouseOut={function (e) { e.currentTarget.style.transform = 'scale(1)'; }}
             >
               <div style={{ backgroundColor: app.color, width: 'clamp(56px, 15vw, 72px)', height: 'clamp(56px, 15vw, 72px)', borderRadius: 'clamp(16px, 4vw, 22px)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.25)' }}>
-                {React.cloneElement(app.icon, { size: window.innerWidth < 768 ? 24 : 32 })}
+                {app.icon}
               </div>
               <span style={{ fontSize: 'clamp(11px, 3vw, 13px)', fontWeight: '500', opacity: 0.7 }}>{app.name}</span>
             </Link>

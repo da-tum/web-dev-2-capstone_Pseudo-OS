@@ -23,7 +23,7 @@ export const FileSystemProvider = ({ children }) => {
     if (!target || target === '~') return '/';
     if (target.startsWith('/')) return target;
     if (target === '..') {
-      const parts = currentPath.split('/').filter(function(p) { return p !== ''; });
+      const parts = currentPath.split('/').filter(function (p) { return p !== ''; });
       parts.pop();
       if (parts.length === 0) return '/';
       return '/' + parts.join('/');
@@ -53,7 +53,7 @@ export const FileSystemProvider = ({ children }) => {
     if (fs[newPath]) return { error: 'Already exists: ' + name };
     if (!fs[parentPath]) return { error: 'No such directory: ' + parentPath };
 
-    setFs(function(prev) {
+    setFs(function (prev) {
       const next = Object.assign({}, prev);
       next[parentPath] = { type: 'folder', children: prev[parentPath].children.concat([name]) };
       next[newPath] = { type: 'folder', children: [] };
@@ -67,7 +67,7 @@ export const FileSystemProvider = ({ children }) => {
     if (!fs[parentPath]) return { error: 'No such directory: ' + parentPath };
     const alreadyExists = fs[parentPath].children.indexOf(name) !== -1;
 
-    setFs(function(prev) {
+    setFs(function (prev) {
       const next = Object.assign({}, prev);
       if (!alreadyExists) {
         next[parentPath] = { type: 'folder', children: prev[parentPath].children.concat([name]) };
@@ -89,12 +89,12 @@ export const FileSystemProvider = ({ children }) => {
     const targetPath = resolvePath(parentPath, name);
     if (!fs[targetPath]) return { error: 'No such file or directory: ' + name };
 
-    setFs(function(prev) {
+    setFs(function (prev) {
       const next = Object.assign({}, prev);
       delete next[targetPath];
       next[parentPath] = {
         type: 'folder',
-        children: prev[parentPath].children.filter(function(c) { return c !== name; })
+        children: prev[parentPath].children.filter(function (c) { return c !== name; })
       };
       return next;
     });

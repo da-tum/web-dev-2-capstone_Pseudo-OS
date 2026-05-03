@@ -7,11 +7,11 @@ const Layout = () => {
   const { theme } = useTheme();
   const [time, setTime] = useState(new Date());
 
-  useEffect(function() {
-    var timer = setInterval(function() {
+  useEffect(function () {
+    var timer = setInterval(function () {
       setTime(new Date());
     }, 1000);
-    return function() { clearInterval(timer); };
+    return function () { clearInterval(timer); };
   }, []);
 
   return (
