@@ -46,6 +46,48 @@ The project is built on a modern, lightweight foundation, intentionally avoiding
 | **Build Tool** | Vite | Lightning-fast HMR and optimized production bundling. |
 | **State Management**| React Context API + Hooks | Centralized global state without Redux overhead. |
 
+### 📊 System Architecture
+
+The interaction model below demonstrates how Pseudo-OS initializes context providers and manages data flow between global state containers and individual simulated applications:
+
+```mermaid
+graph TD
+    subgraph Providers [Context & Providers]
+        M[main.jsx] --> FSC[FileSystemProvider]
+        M --> TC[ThemeProvider]
+    end
+
+    subgraph Core [OS Shell & Routing]
+        FSC --> App[App.jsx Routing]
+        TC --> App
+        App --> L[Layout.jsx]
+        L --> SB[Status Bar]
+        L --> D[Dock]
+        L --> DK[Desktop.jsx Workspace]
+    end
+
+    subgraph Windows [Window Manager]
+        DK --> W1[OSWindow: File Explorer]
+        DK --> W2[OSWindow: Terminal]
+        DK --> W3[OSWindow: Notes]
+        DK --> W4[OSWindow: Weather]
+        DK --> W5[OSWindow: Calculator]
+        DK --> W6[OSWindow: Settings]
+    end
+
+    subgraph StateShare [Virtual File System & Settings]
+        W1 <--> FSC
+        W2 <--> FSC
+        W3 <--> FSC
+        W6 <--> TC
+    end
+    
+    style Providers fill:#1e1e2e,stroke:#313244,stroke-width:2px,color:#cdd6f4
+    style Core fill:#181825,stroke:#313244,stroke-width:2px,color:#cdd6f4
+    style Windows fill:#11111b,stroke:#313244,stroke-width:2px,color:#cdd6f4
+    style StateShare fill:#313244,stroke:#45475a,stroke-width:2px,color:#cdd6f4
+```
+
 ---
 
 ## 📚 Capstone Syllabus Alignment
@@ -130,6 +172,12 @@ To run Pseudo-OS locally, ensure you have Node.js (v16+) installed.
 
 ---
 
+## 🔒 Security Summary
+
+We are committed to keeping Pseudo-OS secure. For information regarding supported versions, vulnerability reporting procedures, and disclosure policies, please refer to our [Security Policy](SECURITY.md).
+
+---
+
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
